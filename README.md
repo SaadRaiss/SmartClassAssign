@@ -62,7 +62,7 @@ docker-compose up -d --build
 Le fichier `init.sql` contient :
 
 - **8 Professeurs**
-- **5 Filières** : SMI, SMP, SMC, SMA, BCG
+- **5 Filières** : "AI", "BigData", "Web", "Robotique", "Cyber"
 - **124 Étudiants** répartis par filière
 - **20 Salles** (2 bâtiments)
 - **13 Groupes de classe**
