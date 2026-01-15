@@ -1,0 +1,70 @@
+# ============================================
+# SmartClassAssign - Docker Compose
+# ============================================
+
+services:
+  # Base de données MySQL
+  mysql:
+    image: mysql:8
+    container_name: sca_mysql
+    environment:
+      MYSQL_DATABASE: smartclassassign
+      MYSQL_USER: sca_user
+      MYSQL_PASSWORD: sca_password
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+      - "3306:3306"
+    volumes:
+      - sca_mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - sca_network
+    restart: unless-stopped
+
+  # phpMyAdmin pour l'administration de la base
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: sca_phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: root123
+      UPLOAD_LIMIT: 50M
+    ports:
+      - "8081:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - sca_network
+    restart: unless-stopped
+
+  # Application SmartClassAssign sur Tomcat
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sca_app
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      CATALINA_OPTS: "-Xms256m -Xmx512m"
+    networks:
+      - sca_network
+    restart: unless-stopped
+
+networks:
+  sca_network:
+    driver: bridge
+
+volumes:
+  sca_mysql_data:

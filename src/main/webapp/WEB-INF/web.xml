@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  web.xml minimal (Jakarta EE 10)
+  On utilise surtout @WebServlet, donc ce fichier est optionnel,
+  mais il est utile pour être "propre" dans un projet académique.
+-->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>SmartClassAssign</display-name>
+
+</web-app>
